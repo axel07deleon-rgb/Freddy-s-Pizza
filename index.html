@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Fredd`s Fazbear</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freddy's Fazbear Pizza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body {background:#1c1c1c; color:#fff; scroll-behavior: smooth;}
+
+    header {
+      background: rgba(0,0,0,0.85); padding:1rem 2rem;
+      display:flex; justify-content:space-between; align-items:center;
+      position: sticky; top:0; z-index:100; border-bottom:2px solid #FFD700;
+    }
+    header h1 {color:#FFD700; font-size:1.8rem;}
+    header p {color:#FFD700; font-weight:600; margin-top:0.2rem;}
+    nav ul {list-style:none; display:flex; gap:1.5rem;}
+    nav a {text-decoration:none; color:#fff; font-weight:600; transition:0.3s;}
+    nav a:hover {color:#FFD700;}
+
+    .hero {
+      background: url("https://images.unsplash.com/photo-1601924928350-9aa93e048d3f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080") no-repeat center/cover;
+      height:70vh; display:flex; justify-content:center; align-items:center; text-align:center; position:relative;
+    }
+    .hero::after {
+      content:""; position:absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6);
+    }
+    .hero h2 {
+      position:relative; font-size:3rem; color:#FFD700; background: rgba(0,0,0,0.5); padding:1rem 2rem; border-radius:12px;
+    }
+
+    .productos {padding:3rem 2rem; text-align:center;}
+    .productos h2 {font-size:2.5rem; margin-bottom:2rem; color:#FFD700;}
+
+    .filtros {margin-bottom:2rem; display:flex; justify-content:center; flex-wrap:wrap; gap:1rem;}
+    .filtros button {
+      background:#000; color:#FFD700; border:2px solid #FFD700; padding:0.7rem 1.2rem;
+      border-radius:50px; cursor:pointer; font-weight:600; transition:0.3s;
+    }
+    .filtros button:hover, .filtros button.active {background:#FFD700; color:#000;}
+
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem;}
+    .card {
+      background:#1f1f1f; border-radius:12px; overflow:hidden; position:relative;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5); transition:0.4s; cursor:pointer;
+    }
+    .card:hover {transform:translateY(-10px) scale(1.03);}
+    .card img {width:100%; display:block;}
+    .card h3 {margin:1rem; color:#FFD700;}
+    .card p {margin:0 1rem 1rem; color:#ccc;}
+    .card button {
+      position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+      background: #FFD700; color:#000; border:none; padding:0.7rem 1.5rem; border-radius:30px;
+      font-weight:600; opacity:0; transition:0.3s;
+    }
+    .card:hover button {opacity:1;}
+
+    .servicios {background:#111; padding:3rem 2rem; text-align:center;}
+    .servicios h2 {color:#FFD700; margin-bottom:1.5rem; font-size:2.5rem;}
+    .servicios p {max-width:700px; margin:0 auto; font-size:1.2rem; color:#ccc;}
+
+    footer {background:#000; color:#FFD700; padding:2rem; text-align:center; border-top:2px solid #FFD700;}
+    footer p {margin:0.5rem 0;}
+    .hidden {display:none;}
+  </style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex; align-items:center; gap:1rem;">
+    <img src=https://i.postimg.cc/vZ5rmW4j/Chat-GPT-Image-15-ago-2025-10-59-44-p-m-removebg-preview.png style="height:80px;">
+    <div style="display:flex; flex-direction:column;">
+      <h1>Freddy's Fazbear Pizza</h1>
+      <p>Cada bocado, una experiencia de lujo</p>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#hero">Inicio</a></li>
+      <li><a href="#productos">Menú</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <h2>Cada bocado, una experiencia de lujo</h2>
+</section>
+
+<section class="productos" id="productos">
+  <h2>Nuestro Menú</h2>
+  <div class="filtros">
+    <button class="active" onclick="filtrar('all')">Todo</button>
+    <button onclick="filtrar('pizza')">Pizzas</button>
+    <button onclick="filtrar('lasagna')">Lasañas</button>
+    <button onclick="filtrar('pasta')">Pastas</button>
+    <button onclick="filtrar('postre')">Postres</button>
+    <button onclick="filtrar('bebida')">Bebidas</button>
+    <button onclick="filtrar('helado')">Helados</button>
+  </div>
+
+  <div class="grid">
+    <!-- Pizzas -->
+    <div class="card pizza"><img src="https://i.postimg.cc/25FBBRQ0/image.png" alt="Margarita"><h3>Margarita</h3><p>Clásica con queso mozzarella y tomate.</p><button>Ordenar</button></div>
+    <div class="card pizza"><img src="https://i.postimg.cc/qRKLT8X1/image.png" alt="Pepperoni"><h3>Pepperoni</h3><p>Extra pepperoni y queso fundido.</p><button>Ordenar</button></div>
+    <div class="card pizza"><img src="https://i.postimg.cc/Gh6vcBtN/image.png" alt="Hawaiana"><h3>Hawaiana</h3><p>Jamón, piña y mucho queso.</p><button>Ordenar</button></div>
+    <div class="card pizza"><img src="https://i.postimg.cc/tT6RVhGp/image.png" alt="Cuatro Quesos"><h3>Cuatro Quesos</h3><p>Queso mozzarella, cheddar, gouda y parmesano.</p><button>Ordenar</button></div>
+    <div class="card pizza"><img src="https://i.postimg.cc/yd0BNs0N/image.png" alt="Vegetariana"><h3>Vegetariana</h3><p>Tomate, pimientos, champiñones y cebolla.</p><button>Ordenar</button></div>
+
+    <!-- Lasañas -->
+    <div class="card lasagna"><img src="https://i.postimg.cc/RhZw08kV/image.png" alt="Clásica"><h3>Clásica</h3><p>Salsa boloñesa, bechamel y queso.</p><button>Ordenar</button></div>
+    <div class="card lasagna"><img src="https://i.postimg.cc/ydG97hXK/image.png" alt="Boloñesa"><h3>Boloñesa</h3><p>Pasta al horno con salsa boloñesa y queso gratinado.</p><button>Ordenar</button></div>
+    <div class="card lasagna"><img src="https://i.postimg.cc/XYCdX9zF/image.png" alt="Vegetariana"><h3>Vegetariana</h3><p>Capas de vegetales y queso gratinado.</p><button>Ordenar</button></div>
+    <div class="card lasagna"><img src="https://i.postimg.cc/XYCdX9zF/image.png" alt="Pollo y Espinaca"><h3>Pollo y Espinaca</h3><p>Deliciosa combinación de pollo y espinaca.</p><button>Ordenar</button></div>
+    <div class="card lasagna"><img src="https://i.postimg.cc/Mpn2Bp71/image.png" alt="Cuatro Quesos"><h3>Cuatro Quesos</h3><p>Queso mozzarella, cheddar, gouda y parmesano.</p><button>Ordenar</button></div>
+
+    <!-- Pastas -->
+    <div class="card pasta"><img src="https://i.postimg.cc/ydcS8KpH/image.png" alt="Spaghetti Boloñesa"><h3>Spaghetti Boloñesa</h3><p>Spaghetti con salsa boloñesa y queso parmesano.</p><button>Ordenar</button></div>
+    <div class="card pasta"><img src="https://i.postimg.cc/6qjBkzdV/image.png" alt="Fettuccine Alfredo"><h3>Fettuccine Alfredo</h3><p>Fettuccine con salsa cremosa Alfredo.</p><button>Ordenar</button></div>
+    <div class="card pasta"><img src="https://i.postimg.cc/NFGfvvWb/image.png" alt="Penne Arrabbiata"><h3>Penne Arrabbiata</h3><p>Pasta con salsa picante de tomate y ajo.</p><button>Ordenar</button></div>
+    <div class="card pasta"><img src="https://i.postimg.cc/XYqGyd1x/image.png" alt="Ravioli de Queso"><h3>Ravioli de Queso</h3><p>Raviolis rellenos de ricotta y espinaca.</p><button>Ordenar</button></div>
+    <div class="card pasta"><img src="https://i.postimg.cc/cCD1s5WW/image.png" alt="Tagliatelle Pesto"><h3>Tagliatelle Pesto</h3><p>Pasta fresca con salsa pesto y piñones.</p><button>Ordenar</button></div>
+
+    <!-- Postres -->
+    <div class="card postre"><img src="https://i.postimg.cc/26CbmcBg/image.png" alt="Tiramisú"><h3>Tiramisú</h3><p>Clásico postre italiano con café y mascarpone.</p><button>Ordenar</button></div>
+    <div class="card postre"><img src="https://i.postimg.cc/W3Q4z5D2/image.png" alt="Cheesecake"><h3>Cheesecake</h3><p>Delicioso pastel de queso con base de galleta.</p><button>Ordenar</button></div>
+    <div class="card postre"><img src="https://i.postimg.cc/g09zkZCx/image.png" alt="Brownie"><h3>Brownie</h3><p>Brownie de chocolate con nueces.</p><button>Ordenar</button></div>
+    <div class="card postre"><img src="https://i.postimg.cc/505rQ0y6/image.png" alt="Flan Casero"><h3>Flan Casero</h3><p>Flan tradicional con caramelo.</p><button>Ordenar</button></div>
+    <div class="card postre"><img src="https://i.postimg.cc/Ss4T4hdq/image.png" alt="Crème Brûlée"><h3>Crème Brûlée</h3><p>Delicioso postre con azúcar caramelizada.</p><button>Ordenar</button></div>
+
+    <!-- Bebidas -->
+    <div class="card bebida"><img src="https://i.postimg.cc/G23FzhzB/image.png" alt="Coca Cola"><h3>Coca Cola</h3><p>Refresco clásico frío y burbujeante.</p><button>Ordenar</button></div>
+    <div class="card bebida"><img src="https://i.postimg.cc/TwHkBHkJ/image.png" alt="Limonada"><h3>Limonada</h3><p>Limonada fresca hecha al momento.</p><button>Ordenar</button></div>
+    <div class="card bebida"><img src="https://i.postimg.cc/Nf6q7zSj/image.png" alt="Café"><h3>Café</h3><p>Café recién hecho, caliente o frío.</p><button>Ordenar</button></div>
+    <div class="card bebida"><img src="https://i.postimg.cc/GpSZmw8q/image.png" alt="Té Helado"><h3>Té Helado</h3><p>Té helado con un toque de limón.</p><button>Ordenar</button></div>
+    <div class="card bebida"><img src="https://i.postimg.cc/BQck11P8/image.png" alt="Jugo Natural"><h3>Jugo Natural</h3><p>Jugo de frutas frescas de temporada.</p><button>Ordenar</button></div>
+
+    <!-- Helados -->
+    <div class="card helado"><img src="https://i.postimg.cc/zvNpJ0jx/image.png" alt="Vainilla"><h3>Vainilla</h3><p>Helado cremoso de vainilla natural.</p><button>Ordenar</button></div>
+    <div class="card helado"><img src="https://i.postimg.cc/tJgZt6CX/image.png" alt="Chocolate"><h3>Chocolate</h3><p>Helado de chocolate intenso y cremoso.</p><button>Ordenar</button></div>
+    <div class="card helado"><img src="https://i.postimg.cc/XN2yNsQX/image.png" alt="Fresa"><h3>Fresa</h3><p>Helado de fresa natural, fresco y dulce.</p><button>Ordenar</button></div>
+    <div class="card helado"><img src="https://i.postimg.cc/2SWqwrmB/image.png" alt="Menta con Chispas"><h3>Menta con Chispas</h3><p>Helado refrescante con chispas de chocolate.</p><button>Ordenar</button></div>
+    <div class="card helado"><img src="https://i.postimg.cc/T13K5tGF/image.png" alt="Cookies & Cream"><h3>Cookies & Cream</h3><p>Helado con galletas de chocolate troceadas.</p><button>Ordenar</button></div>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <h2>Servicios</h2>
+  <p>Contamos con servicio a domicilio, pedidos en línea y promociones exclusivas para que disfrutes de tu pizza favorita en minutos.</p>
+</section>
+
+<footer id="contacto">
+  <p>📍 Dirección: 123 Av. Principal, Ciudad</p>
+  <p>📞 Teléfono: (502) 1234-5678</p>
+  <p>© 2025 Freddy's Fazbear Pizza - Todos los derechos reservados</p>
+</footer>
+
+<script>
+  function filtrar(categoria) {
+    let cards = document.querySelectorAll('.card');
+    let botones = document.querySelectorAll('.filtros button');
+    botones.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    cards.forEach(card => {
+      if(categoria==='all'){ card.classList.remove('hidden'); }
+      else { card.classList.toggle('hidden', !card.classList.contains(categoria)); }
+    });
+  }
+</script>
+
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
